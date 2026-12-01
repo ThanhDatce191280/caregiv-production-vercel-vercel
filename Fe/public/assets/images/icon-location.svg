@@ -1,0 +1,12 @@
+<svg width="17" height="19" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vỏ ghim vị trí -->
+  <path d="M8.5 17.5C8.5 17.5 15 11.5 15 8C15 4.41015 12.0899 1.5 8.5 1.5C4.91015 1.5 2 4.41015 2 8C2 11.5 8.5 17.5 8.5 17.5Z" 
+        stroke="#068075" 
+        stroke-width="1.3" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  <!-- Vòng tròn tâm -->
+  <circle cx="8.5" cy="8" r="2.2" 
+          stroke="#068075" 
+          stroke-width="1.3"/>
+</svg>

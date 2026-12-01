@@ -1,0 +1,597 @@
+/**
+ * CareGiv Platform — Polar Bear Doctor Mascot CSS Animation Engine
+ * Normalized Scale: Character Height = 115px Across ALL Sprite Sheets
+ * 1. Peeking: 6 Frames (720px x 130px), Cell: 120px x 130px (mascot_peeking_sheet.png)
+ * 2. Walk: 2 Frames (240px x 130px), Cell: 120px x 130px (mascot_walk_sheet.png)
+ * 3. Into-Bed: 4 Frames (656px x 130px), Cell: 164px x 130px (mascot_bed_sheet.png)
+ * 4. Sleep & Waking: 8 Frames (1024px x 128px), Cell: 128px x 128px (mascot_sprite_sheet.png)
+ * 5. Jumping Celebrate: 6 Frames (780px x 165px), Cell: 130px x 165px (mascot_jump_sheet.png)
+ */
+
+/* ========================================================
+   1. MASCOT CONTAINER & POSITIONING
+   ======================================================== */
+.caregiv-mascot-container {
+  position: fixed;
+  z-index: 1055;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* State: Peeking at Bottom-Left (Sát mép sàn đáy) */
+.caregiv-mascot-container.state-peeking {
+  bottom: 0px;
+  left: 28px;
+  right: auto;
+  align-items: flex-start;
+}
+
+/* State: Walking across bottom from Left to Right (Di chuyển tự nhiên 5.5s) */
+.caregiv-mascot-container.state-walking {
+  left: 28px;
+  bottom: 0px;
+  right: auto;
+  align-items: center;
+  animation: mascotWalkAcross 5.5s cubic-bezier(0.32, 0, 0.22, 1) forwards;
+}
+
+@keyframes mascotWalkAcross {
+  0% {
+    left: 28px;
+    bottom: 0px;
+  }
+  75% {
+    bottom: 0px;
+  }
+  100% {
+    left: calc(100vw - 190px);
+    bottom: 82px;
+  }
+}
+
+/* State: Into-Bed, Idle Resting/Waking, Celebrating (Fixed Bottom-Right) */
+.caregiv-mascot-container.state-into-bed,
+.caregiv-mascot-container.state-idle,
+.caregiv-mascot-container.state-celebrating {
+  bottom: 82px;
+  right: 24px;
+  left: auto;
+  align-items: flex-end;
+}
+
+.caregiv-mascot-container:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================================================
+   2. SPRITE VIEWPORT & ANIMATIONS (Discrete Step-End Engine)
+   ======================================================== */
+.caregiv-mascot-sprite {
+  cursor: pointer;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 16px rgba(6, 128, 117, 0.22));
+  transition: filter 0.25s ease;
+}
+
+.caregiv-mascot-container:hover .caregiv-mascot-sprite {
+  filter: drop-shadow(0 12px 22px rgba(6, 128, 117, 0.35));
+}
+
+/* A. PEEKING (Lúc đầu nhô lên chậm ngó nghiêng, sau đó trồi lên nhanh, step-end tránh trượt khung ảnh) */
+.caregiv-mascot-sprite.peeking {
+  width: 120px;
+  height: 130px;
+  background-image: url("/assets/images/mascot_peeking_sheet.png");
+  background-size: 720px 130px;
+  background-position: -600px 0;
+  animation: mascotPeekingAnim 1.8s step-end forwards;
+}
+
+@keyframes mascotPeekingAnim {
+  0% {
+    background-position: 0 0; /* Frame 1: Đầu nhô lên (chậm) */
+  }
+  25% {
+    background-position: -120px 0; /* Frame 2: Hai tay lên mép */
+  }
+  50% {
+    background-position: -120px 0; /* Giữ Frame 2 ngó nghiêng chậm rãi */
+  }
+  65% {
+    background-position: -240px 0; /* Frame 3: Trồi lên nhanh hơn */
+  }
+  77% {
+    background-position: -360px 0; /* Frame 4 */
+  }
+  88% {
+    background-position: -480px 0; /* Frame 5 */
+  }
+  100% {
+    background-position: -600px 0; /* Frame 6: Đứng thẳng vẫy tay chào */
+  }
+}
+
+/* B. WALKING (Bước chân tự nhiên khớp 100% với thân trên, vẽ chuẩn từ họa sĩ) */
+.caregiv-mascot-sprite.walking {
+  width: 120px;
+  height: 130px;
+  background-image: url("/assets/images/mascot_walk_sheet.png");
+  background-size: 240px 130px;
+  background-position: 0 0;
+  animation: mascotWalkingStep 0.45s steps(2) infinite;
+}
+
+@keyframes mascotWalkingStep {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -240px 0;
+  }
+}
+
+/* C. INTO BED (Nhanh 1.2s: đặt hồ sơ -> trèo lên giường -> kéo chăn -> nằm ngủ) */
+.caregiv-mascot-sprite.into-bed {
+  width: 164px;
+  height: 130px;
+  background-image: url("/assets/images/mascot_bed_sheet.png");
+  background-size: 656px 130px;
+  background-position: -492px 0;
+  animation: mascotClimbBed 1.2s steps(3) forwards;
+}
+
+@keyframes mascotClimbBed {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -492px 0;
+  }
+}
+
+/* D. RESTING SLEEPING (Khung hình chuẩn 128x128px từ mascot_sprite_sheet.png, 3 frames ngủ say thở nhẹ nhàng, 100% không trùng ảnh) */
+.caregiv-mascot-sprite.sleeping {
+  width: 128px;
+  height: 128px;
+  background-image: url("/assets/images/mascot_sprite_sheet.png");
+  background-size: 1024px 128px;
+  background-position: 0 0;
+  animation: mascotSleepLoop 2.4s steps(3) infinite;
+}
+
+@keyframes mascotSleepLoop {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -384px 0;
+  }
+}
+
+/* E. WAKING & WAVING (Thức dậy tự nhiên, bước ra đứng bên giường vẫy tay chào Frame 8, giữ nguyên không biến mất, 0% lỗi chồng khung) */
+.caregiv-mascot-sprite.waking {
+  width: 128px;
+  height: 128px;
+  background-image: url("/assets/images/mascot_sprite_sheet.png");
+  background-size: 1024px 128px;
+  background-position: -896px 0; /* Khóa chết Frame 8 vẫy tay chào */
+  animation: mascotWakeUp 0.8s steps(4) forwards;
+}
+
+@keyframes mascotWakeUp {
+  0% {
+    background-position: -384px 0; /* Frame 4 (index 3): Tỉnh giấc mở mắt */
+  }
+  100% {
+    background-position: -896px 0; /* Frame 8 (index 7): Đứng bên giường vẫy tay chào */
+  }
+}
+
+/* F. JUMPING CELEBRATE (Nhảy bật lên cao tại chỗ ăn mừng) */
+.caregiv-mascot-sprite.jumping {
+  width: 130px;
+  height: 165px;
+  background-image: url("/assets/images/mascot_jump_sheet.png");
+  background-size: 780px 165px;
+  background-position: 0 0;
+  animation:
+    mascotJumpingLoop 1.05s steps(6) infinite,
+    mascotCelebrateBounce 1.05s ease-in-out infinite;
+}
+
+@keyframes mascotJumpingLoop {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -780px 0;
+  }
+}
+
+@keyframes mascotCelebrateBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-16px);
+  }
+}
+
+/* ========================================================
+   3. SPARKLES & STARS CELEBRATION PARTICLES
+   ======================================================== */
+.mascot-celebrate-particles {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1058;
+}
+
+.mascot-sparkle-item {
+  position: absolute;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  animation: sparkleFloatUp 1.8s ease-in-out infinite;
+}
+
+.mascot-sparkle-item.sp-1 {
+  top: 15px;
+  left: 5px;
+  color: #f59e0b;
+  animation-delay: 0s;
+}
+
+.mascot-sparkle-item.sp-2 {
+  top: -18px;
+  left: 45%;
+  color: #068075;
+  font-size: 22px;
+  animation-delay: 0.3s;
+}
+
+.mascot-sparkle-item.sp-3 {
+  top: 25px;
+  right: 5px;
+  color: #ec4899;
+  font-size: 16px;
+  animation-delay: 0.6s;
+}
+
+.mascot-sparkle-item.sp-4 {
+  top: 55px;
+  left: -10px;
+  color: #8b5cf6;
+  font-size: 20px;
+  animation-delay: 0.2s;
+}
+
+.mascot-sparkle-item.sp-5 {
+  top: 55px;
+  right: -8px;
+  color: #eab308;
+  font-size: 17px;
+  animation-delay: 0.8s;
+}
+
+.mascot-sparkle-item.sp-6 {
+  top: -30px;
+  right: 20px;
+  color: #10b981;
+  font-size: 24px;
+  animation-delay: 0.4s;
+}
+
+@keyframes sparkleFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1.15) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(0.7) rotate(90deg);
+  }
+}
+
+/* ========================================================
+   4. SPEECH BUBBLES
+   ======================================================== */
+/* Base Bubble */
+.caregiv-mascot-bubble {
+  position: absolute;
+  bottom: 135px;
+  right: 0;
+  width: 275px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.16),
+    0 4px 10px rgba(6, 128, 117, 0.08);
+  border: 1.5px solid rgba(6, 128, 117, 0.15);
+  font-family: inherit;
+  animation: bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  z-index: 1056;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.caregiv-mascot-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  right: 48px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-right: 1.5px solid rgba(6, 128, 117, 0.15);
+  border-bottom: 1.5px solid rgba(6, 128, 117, 0.15);
+  transform: rotate(45deg);
+}
+
+/* Peeking Bubble (left aligned above peeking bear) */
+.caregiv-mascot-peek-bubble {
+  position: absolute;
+  bottom: 135px;
+  left: 0;
+  width: 255px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.16),
+    0 4px 10px rgba(6, 128, 117, 0.08);
+  border: 1.5px solid rgba(6, 128, 117, 0.18);
+  animation: bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  z-index: 1056;
+}
+
+.caregiv-mascot-peek-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 36px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-right: 1.5px solid rgba(6, 128, 117, 0.18);
+  border-bottom: 1.5px solid rgba(6, 128, 117, 0.18);
+  transform: rotate(45deg);
+}
+
+/* Celebration Bubble */
+.caregiv-mascot-celebrate-bubble {
+  position: absolute;
+  bottom: 175px;
+  right: -10px;
+  width: 290px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow:
+    0 16px 36px rgba(6, 128, 117, 0.22),
+    0 4px 12px rgba(245, 158, 11, 0.15);
+  border: 2px solid #0d9488;
+  animation: bubblePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  z-index: 1059;
+}
+
+.caregiv-mascot-celebrate-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 56px;
+  width: 18px;
+  height: 18px;
+  background: #f0fdfa;
+  border-right: 2px solid #0d9488;
+  border-bottom: 2px solid #0d9488;
+  transform: rotate(45deg);
+}
+
+.caregiv-mascot-bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.caregiv-mascot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #068075;
+  background: #e6f6f4;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.caregiv-mascot-badge.celebrate {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.caregiv-mascot-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 14px;
+  border-radius: 50%;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.caregiv-mascot-close:hover {
+  color: #ef4444;
+}
+
+.caregiv-mascot-bubble-text {
+  font-size: 13px;
+  color: #1e293b;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.caregiv-mascot-celebrate-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0d9488;
+  margin-bottom: 4px;
+}
+
+.caregiv-mascot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.caregiv-mascot-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #068075 0%, #0d9488 100%);
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(6, 128, 117, 0.25);
+}
+
+.caregiv-mascot-btn-primary:hover {
+  background: linear-gradient(135deg, #056b62 0%, #0f766e 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(6, 128, 117, 0.35);
+}
+
+.caregiv-mascot-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f8fafc;
+  color: #475569 !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.caregiv-mascot-btn-secondary:hover {
+  background: #f1f5f9;
+  color: #0f172a !important;
+}
+
+.caregiv-mascot-btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fff7ed;
+  color: #c2410c !important;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px dashed #fdba74;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.caregiv-mascot-btn-action:hover {
+  background: #ffedd5;
+  color: #9a3412 !important;
+}
+
+/* Sleep indicator badge */
+.caregiv-mascot-sleep-tag {
+  position: absolute;
+  top: 8px;
+  left: -12px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0284c7;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  animation: zzzFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes zzzFloat {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ========================================================
+   5. RESPONSIVE ADJUSTMENTS
+   ======================================================== */
+@media (max-width: 768px) {
+  .caregiv-mascot-container.state-into-bed,
+  .caregiv-mascot-container.state-idle,
+  .caregiv-mascot-container.state-celebrating {
+    bottom: 78px;
+    right: 14px;
+    transform: scale(0.85);
+    transform-origin: bottom right;
+  }
+
+  .caregiv-mascot-container.state-peeking {
+    bottom: 0px;
+    left: 12px;
+    transform: scale(0.85);
+    transform-origin: bottom left;
+  }
+
+  .caregiv-mascot-container.state-walking {
+    bottom: 0px;
+    transform: scale(0.85);
+    transform-origin: bottom left;
+  }
+
+  .caregiv-mascot-bubble,
+  .caregiv-mascot-celebrate-bubble {
+    right: 0;
+    width: 250px;
+  }
+}

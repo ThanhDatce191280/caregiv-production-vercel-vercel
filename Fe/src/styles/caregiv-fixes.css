@@ -1,0 +1,1531 @@
+/**
+ * CareGiv Platform — UI Fixes: Input Borders, Anti-Jitter & Anti-Layout-Shift
+ */
+
+/* 1. Global Box-Sizing & Anti-Jitter */
+html {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto !important;
+  box-sizing: border-box;
+}
+
+.case-study-single-item-two .case-study-hover-img,
+.services-single-item .liquid {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth Hardware-Accelerated Animation & Anti-Jitter */
+.card,
+.btn,
+.nav-link,
+.default-btn,
+.case-study-single-item,
+.services-single-item,
+.team-single-item,
+.fun-fact-single-item {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* 2. Fix Input Borders (Eliminate missing border bug) */
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+textarea {
+  border: 1.5px solid #d1d5db !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-radius: var(--bs-border-radius);
+  padding: 0.625rem 0.875rem !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease !important;
+  box-shadow: none !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder,
+input::placeholder {
+  color: #9ca3af !important;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+  border-color: #068075 !important;
+  box-shadow: 0 0 0 3.5px rgba(6, 128, 117, 0.16) !important;
+  outline: none !important;
+  background-color: #ffffff !important;
+}
+
+/* Invalid form controls */
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* 3. Anti-Shake / Anti-Jitter Hover Fixes */
+/* Prevent team items from resizing image heights on hover */
+.team-single-item .team-img img,
+.team-single-item:hover .team-img img {
+  height: 280px !important;
+  max-height: 280px !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  transition: transform 0.3s ease !important;
+}
+
+.team-single-item:hover .team-content ul {
+  margin-top: 0 !important;
+}
+
+/* Smooth elevation on hover without layout jitter */
+.transition-y:hover,
+.case-study-single-item:hover,
+.team-single-item-two:hover,
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.08),
+    0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Services card & hover clarity fix (ensure high contrast and visible text) */
+.services-single-item {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.services-single-item .liquid {
+  position: absolute;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background-color: #068075 !important;
+}
+
+.services-single-item .flex-grow-1,
+.services-single-item .flex-shrink-0,
+.services-single-item .icon,
+.services-single-item h3,
+.services-single-item .h3,
+.services-single-item p,
+.services-single-item .read-more {
+  position: relative !important;
+  z-index: 2 !important;
+  transition: color 0.25s ease;
+}
+
+/* When hovered or active: ensure background is teal and text is crisp white */
+.services-single-item:hover,
+.services-single-item.active {
+  background-color: #068075 !important;
+  border-color: #068075 !important;
+  box-shadow: 0 12px 30px rgba(6, 128, 117, 0.25) !important;
+}
+
+.services-single-item:hover h3,
+.services-single-item:hover .h3,
+.services-single-item:hover p,
+.services-single-item:hover .read-more,
+.services-single-item.active h3,
+.services-single-item.active .h3,
+.services-single-item.active p,
+.services-single-item.active .read-more {
+  color: #ffffff !important;
+}
+
+.services-single-item:hover .read-more img,
+.services-single-item.active .read-more img {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Modal and offcanvas stability */
+.modal-backdrop {
+  z-index: 1050 !important;
+}
+
+.modal {
+  z-index: 1055 !important;
+}
+
+/* CareGiv Portal Navigation Bar Sticky Styling (Zero-layout-shift constant-height) */
+.navbar,
+.navbar.sticky {
+  position: sticky !important;
+  top: 10px !important;
+  z-index: 1030 !important;
+  background-color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.navbar .navbar-nav {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+
+.navbar .navbar-nav .nav-item {
+  margin-left: 8px !important;
+  margin-right: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .navbar-nav .nav-item .nav-link,
+.navbar.sticky .navbar-nav .nav-item .nav-link {
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  transition: color 0.15s ease !important;
+}
+
+.navbar .others-options {
+  gap: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .others-options .gap-20 {
+  gap: 12px !important;
+}
+
+.navbar .others-options .gap-40 {
+  gap: 14px !important;
+}
+
+@media (min-width: 992px) and (max-width: 1366px) {
+  .navbar .navbar-nav .nav-item {
+    margin-left: 5px !important;
+    margin-right: 5px !important;
+  }
+  .navbar .navbar-nav .nav-item .nav-link,
+  .navbar.sticky .navbar-nav .nav-item .nav-link {
+    font-size: 13.5px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar .container,
+  .navbar .container-fluid,
+  .navbar .container-custom-one {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .navbar .navbar-brand .navbar-logo-circle {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .navbar .navbar-brand .logo-brand-text {
+    font-size: 21px !important;
+  }
+
+  .navbar .others-options {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .others-options .gap-20 {
+    gap: 6px !important;
+  }
+}
+
+.navbar.sticky {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  animation: none !important;
+}
+
+/* Rock-Solid Anti-Jitter Back-To-Top Button */
+#backtotop {
+  position: fixed !important;
+  bottom: 28px !important;
+  right: 28px !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1060 !important;
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  border-radius: 8px !important;
+  background-color: #068075 !important;
+  color: #ffffff !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(6, 128, 117, 0.35) !important;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    background-color 0.2s ease !important;
+}
+
+#backtotop:hover {
+  background-color: #056b62 !important;
+  transform: none !important;
+}
+
+.caregiv-portal-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.badge-caregiver {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.badge-admin {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.badge-customer {
+  background-color: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+/* 4. ScrollCue animations allowed to run naturally with keyframe effects */
+
+/* 5. eKYC & Auth Modal Enhancements */
+.ekyc-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.ekyc-stepper::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: #e2e8f0;
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.ekyc-step-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ekyc-step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  transition: all 0.3s ease;
+}
+
+.ekyc-step-node.active .ekyc-step-circle {
+  background: #068075;
+  border-color: #068075;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(6, 128, 117, 0.15);
+}
+
+.ekyc-step-node.completed .ekyc-step-circle {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.ekyc-step-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+}
+
+.ekyc-step-node.active .ekyc-step-label {
+  color: #068075;
+  font-weight: 700;
+}
+
+.ekyc-upload-card {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ekyc-upload-card:hover {
+  border-color: #068075;
+  background: #f0fdfa;
+}
+
+.ekyc-upload-card.has-file {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.liveness-viewfinder {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid #068075;
+  overflow: hidden;
+  background: #0f172a;
+  box-shadow: 0 0 25px rgba(6, 128, 117, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liveness-scan-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  box-shadow: 0 0 8px #10b981;
+  animation: laserScan 2.2s infinite ease-in-out;
+}
+
+@keyframes laserScan {
+  0% {
+    top: 5%;
+    opacity: 0.3;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  100% {
+    top: 5%;
+    opacity: 0.3;
+  }
+}
+
+.password-input-wrap {
+  position: relative;
+}
+
+.password-input-wrap .form-control {
+  padding-right: 42px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle-btn:hover {
+  color: #0f172a;
+}
+
+/* Admin Seamless Pill Search & Filter Bar (Matching Mockup) */
+.admin-search-pill-bar {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.admin-search-pill-bar:focus-within {
+  border-color: #cbd5e1 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.admin-pill-input::placeholder {
+  color: #8da2ba !important;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.admin-pill-input {
+  color: #334155 !important;
+}
+
+/* ========================================================
+   Admin Search & Filter Card Styles (Matching Reference)
+   ======================================================== */
+.admin-search-wrapper {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 260px;
+  max-width: 360px;
+  flex: 1 1 260px;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.admin-search-wrapper .admin-search-icon {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #94a3b8 !important;
+  font-size: 16px !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+.admin-search-wrapper input.admin-search-input {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 34px 0 38px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  font-size: 14px !important;
+  line-height: 38px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out !important;
+}
+
+.admin-search-wrapper input.admin-search-input::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+  font-size: 14px !important;
+}
+
+.admin-search-wrapper input.admin-search-input:focus {
+  border-color: #068075 !important;
+  box-shadow: 0 0 0 3px rgba(6, 128, 117, 0.12) !important;
+  background-color: #ffffff !important;
+}
+
+.admin-search-wrapper .admin-search-clear {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #94a3b8 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  z-index: 3 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.admin-search-wrapper .admin-search-clear:hover {
+  color: #475569 !important;
+}
+
+select.admin-filter-select {
+  height: 40px !important;
+  padding: 0 34px 0 14px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  font-size: 14px !important;
+  line-height: 38px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23475569' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 12px 10px !important;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out !important;
+}
+
+select.admin-filter-select:focus {
+  border-color: #068075 !important;
+  box-shadow: 0 0 0 3px rgba(6, 128, 117, 0.12) !important;
+}
+
+/* Circular Navbar Brand Logo */
+.navbar-logo-circle {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.navbar-brand:hover .navbar-logo-circle {
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(6, 128, 117, 0.25) !important;
+}
+
+.navbar-logo-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast !important;
+  image-rendering: crisp-edges !important;
+}
+
+.logo-brand-text {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-weight: 800;
+  font-size: 30px !important;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  color: #1c252e;
+}
+
+[for-dark-light-data-mode="for-dark"] .logo-brand-text {
+  color: #ffffff !important;
+}
+
+/* ==================== VÔ HIỆU HÓA HIỆU ỨNG (ANIMATION & TRANSITION) Ở NAVBAR VÀ HERO ==================== */
+.navbar,
+.navbar.navbar-home,
+.navbar.sticky {
+  transition: none !important;
+  animation: none !important;
+  -webkit-transition: none !important;
+  -webkit-animation: none !important;
+}
+
+.banner-area,
+.banner-area *,
+.banner-area .banner-content,
+.banner-area .banner-img {
+  animation: none !important;
+  transition: none !important;
+  -webkit-animation: none !important;
+  -webkit-transition: none !important;
+}
+
+.navbar.navbar-home:not(.sticky) {
+  position: relative !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 10 !important;
+}
+
+.navbar.sticky {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  z-index: 1040 !important;
+}
+
+/* ==================== HERO SECTION PERFECTION (Match Mockup Design) ==================== */
+
+.header-area {
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+/* 1. Banner Area & Organic Background Layout */
+.banner-area {
+  position: relative;
+  overflow: hidden;
+  margin-top: -105px !important; /* Pulls banner-area up to tuck completely behind Navbar on desktop */
+  background-color: #eaf6ef !important;
+  background-image: url("/assets/images/hero-clean-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  z-index: 1;
+}
+
+@media (max-width: 991px) {
+  .banner-area {
+    margin-top: -85px !important; /* Pulls banner-area up to tuck completely behind Navbar on mobile/tablet */
+  }
+}
+
+/* Dải sóng tự nhiên ôm sát chân Hero section */
+.hero-decor-bottom-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.hero-bottom-waves-img {
+  width: 100%;
+  height: auto;
+  min-height: 85px;
+  max-height: 160px;
+  object-fit: cover;
+  object-position: bottom center;
+  display: block;
+}
+
+/* 2. Banner Left Content */
+.banner-area .banner-content {
+  position: relative;
+  z-index: 5;
+}
+
+@media (min-width: 1200px) {
+  .banner-area .banner-content {
+    padding-top: 180px !important;
+    padding-bottom: 145px !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .banner-area .banner-content {
+    padding-top: 160px !important;
+    padding-bottom: 90px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-content {
+    padding-top: 135px !important;
+    padding-bottom: 35px !important;
+    text-align: center;
+  }
+}
+
+/* Top Badge: • NỀN TẢNG CAREGIV VIỆT NAM */
+.hero-top-badge {
+  color: #068075 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  margin-bottom: 16px !important;
+}
+
+/* Headline H1 */
+.banner-area .banner-content h1 {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-size: 52px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  color: #112220 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 22px !important;
+}
+
+@media (min-width: 1400px) {
+  .banner-area .banner-content h1 {
+    font-size: 58px !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .banner-area .banner-content h1 {
+    font-size: 44px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .banner-area .banner-content h1 {
+    font-size: 32px !important;
+  }
+}
+
+/* Hand-drawn Orange Oval Sketch around 'Người Thân' */
+.hero-word-mark {
+  position: relative;
+  display: inline-block;
+  background: none !important;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.hero-word-mark-oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: 124%;
+  height: 148%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtitle Paragraph */
+.banner-area .banner-content p {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  color: #4b5856 !important;
+  max-width: 540px !important;
+  margin-bottom: 32px !important;
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-content p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* CTA Row */
+.banner-area .banner-content .banner-btn {
+  margin-top: 0 !important;
+  gap: 20px !important;
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-content .banner-btn {
+    justify-content: center !important;
+  }
+}
+
+.hero-primary-btn {
+  background-color: #068075 !important;
+  color: #ffffff !important;
+  padding: 13px 26px !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 15.5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  box-shadow: 0 8px 22px rgba(6, 128, 117, 0.28) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-primary-btn:hover {
+  background-color: #04635b !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(6, 128, 117, 0.36) !important;
+}
+
+.hero-call-us {
+  text-decoration: none !important;
+  transition: all 0.25s ease !important;
+}
+
+.hero-hotline-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #faede4;
+  color: #e07a38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.hero-call-us:hover .hero-hotline-icon {
+  background-color: #e07a38;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.hero-call-us .number {
+  font-size: 16px !important;
+  color: #111827 !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* 3. Banner Right Image Area */
+.banner-area .banner-img {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 600px;
+  padding-top: 75px; /* Tạo khoảng cách trên thoáng đãng dưới Navbar */
+}
+
+@media (min-width: 1400px) {
+  .banner-area .banner-img {
+    min-height: 640px;
+    padding-top: 85px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-img {
+    min-height: auto;
+    padding-top: 25px !important;
+  }
+}
+
+/* Làn sóng lụa xanh ngọc uốn lượn sau nhân vật */
+.hero-cyan-waves-decor {
+  position: absolute;
+  bottom: 30px;
+  right: -80px;
+  width: 120%;
+  max-width: 720px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+@media (max-width: 1199px) {
+  .hero-cyan-waves-decor {
+    width: 100%;
+    right: -10px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-cyan-waves-decor {
+    display: none;
+  }
+}
+
+/* Khung viền tròn hoa lá nghệ thuật trang trí phía sau ảnh */
+.hero-circle-backdrop {
+  position: absolute;
+  top: 50%; /* Căn giữa hoàn hảo phía sau ảnh chính khi có khoảng cách trên */
+  left: 34%;
+  transform: translate(-50%, -50%);
+  width: 580px;
+  height: 580px;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1399px) {
+  .hero-circle-backdrop {
+    width: 520px;
+    height: 520px;
+    left: 43%;
+    top: 52%;
+  }
+  .hero-circle-glow {
+    width: 410px;
+    height: 410px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .hero-circle-backdrop {
+    width: 450px;
+    height: 450px;
+    left: 42%;
+    top: 52%;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-circle-backdrop {
+    width: 360px;
+    height: 360px;
+    top: 50%;
+    left: 50%;
+  }
+  .hero-circle-glow {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+/* Lá cây và ánh sao vàng/xanh bay tự nhiên */
+.hero-leaves-sparkles-decor {
+  position: absolute;
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+  z-index: 2;
+  object-fit: contain;
+  opacity: 0.96;
+}
+
+@media (max-width: 1399px) {
+  .hero-leaves-sparkles-decor {
+    width: 560px;
+    height: 560px;
+    left: 44%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .hero-leaves-sparkles-decor {
+    width: 480px;
+    height: 480px;
+    left: 43%;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-leaves-sparkles-decor {
+    width: 380px;
+    height: 380px;
+    left: 50%;
+  }
+}
+
+/* Main Wheelchair + Caregiver Photo */
+.banner-area .banner-img .banner-main-img {
+  display: block;
+  height: auto;
+  max-height: 620px !important; /* Vừa khuôn chuẩn 100% không bị tràn màn hình */
+  width: auto !important;
+  max-width: 115%;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  margin-top: 15px !important;
+  margin-bottom: 0 !important;
+  margin-left: 20px !important;
+  margin-right: auto !important;
+}
+
+@media (min-width: 1400px) {
+  .banner-area .banner-img .banner-main-img {
+    max-height: 650px !important;
+    margin-top: 20px !important;
+    margin-bottom: 0 !important;
+    margin-left: 35px !important;
+    margin-right: auto !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-img .banner-main-img {
+    max-height: 460px !important;
+    margin: 15px auto 0 !important;
+  }
+}
+
+/* Floating Card 2: Founder Quote (Bottom Right) */
+.banner-area .banner-img .info {
+  position: absolute !important;
+  bottom: 25px !important;
+  right: 15px !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 4 !important;
+  max-width: 420px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 14px 18px !important;
+  background: rgba(30, 41, 59, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22) !important;
+}
+
+.banner-area .banner-img .info .flex-shrink-0 img {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 10px !important;
+  object-fit: cover !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.banner-area .banner-img .info p {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  margin-bottom: 4px !important;
+  font-style: italic !important;
+}
+
+.banner-area .banner-img .info span {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+}
+
+.banner-area .banner-img .info span span {
+  font-family: "Inter", sans-serif !important;
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+@media (max-width: 991px) {
+  .banner-area .banner-img .info {
+    position: static !important;
+    margin: 20px auto 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ========================================================
+   TOPHEADER & NAVBAR UI ADJUSTMENTS
+   ======================================================== */
+.top-header-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #068075;
+  color: #068075;
+  font-size: 12px;
+  flex-shrink: 0;
+  background-color: transparent;
+}
+
+.top-header-social-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease !important;
+  flex-shrink: 0 !important;
+  line-height: 1 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+.top-header-social-btn:hover {
+  transform: translateY(-2px) scale(1.08) !important;
+  filter: brightness(1.1) !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+.top-header-social-btn svg {
+  transition: all 0.2s ease-in-out;
+  display: block;
+}
+
+.hover-primary {
+  transition: color 0.2s ease;
+}
+
+.hover-primary:hover {
+  color: #068075 !important;
+}
+
+.nav-user-auth-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.25s ease;
+}
+
+.nav-user-icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #068075;
+  color: #068075;
+  background-color: rgba(6, 128, 117, 0.05);
+  transition: all 0.25s ease;
+}
+
+.nav-user-auth-btn:hover .nav-user-icon-circle {
+  background-color: #068075;
+  color: #ffffff;
+  border-color: #068075;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(6, 128, 117, 0.3);
+}
+
+/* 26. Modern Mobile Navbar Drawer Styling */
+.mobile-navbar.offcanvas {
+  width: 330px !important;
+  max-width: 88vw !important;
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-navbar .offcanvas-header {
+  padding: 16px 20px;
+  background-color: #ffffff;
+}
+
+.mobile-navbar .offcanvas-body {
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14.5px;
+  color: #1e293b;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+}
+
+.mobile-nav-link:hover {
+  background-color: #f1f5f9;
+  color: #068075;
+}
+
+.mobile-nav-link.active {
+  background-color: #068075 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(6, 128, 117, 0.25);
+}
+
+.mobile-nav-link.active i {
+  color: #ffffff !important;
+}
+
+.mobile-nav-icon {
+  width: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* 27. Mobile Navbar Hamburger Toggler Button (Only on mobile/tablet screens < 992px) */
+@media (min-width: 992px) {
+  .navbar .navbar-toggler,
+  .navbar-toggler.nav-mobile-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-toggler,
+  .navbar-toggler.nav-mobile-btn {
+    background-color: #068075 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 6px rgba(6, 128, 117, 0.25) !important;
+    transition: all 0.25s ease !important;
+    outline: none !important;
+  }
+
+  .navbar .navbar-toggler:hover,
+  .navbar-toggler.nav-mobile-btn:hover {
+    background-color: #05665d !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(6, 128, 117, 0.35) !important;
+  }
+
+  .navbar .navbar-toggler:focus,
+  .navbar-toggler.nav-mobile-btn:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(6, 128, 117, 0.25) !important;
+  }
+
+  .navbar .navbar-toggler .burger-menu,
+  .navbar-toggler.nav-mobile-btn .burger-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 3.5px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .navbar .navbar-toggler .burger-menu span,
+  .navbar-toggler.nav-mobile-btn .burger-menu span {
+    display: block !important;
+    height: 2.5px !important;
+    width: 20px !important;
+    background-color: #ffffff !important;
+    border-radius: 2px !important;
+    margin: 0 !important;
+    transition: all 0.25s ease !important;
+  }
+}
+
+/* 28. AuthModal Mobile Responsive Edge Spacing (Prevent edge overflow / tràn viền) */
+.modal.auth-modal-backdrop {
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+.auth-modal-dialog {
+  width: 100% !important;
+  max-width: 490px;
+  margin: 1.5rem auto !important;
+}
+
+@media (max-width: 575.98px) {
+  .modal.auth-modal-backdrop {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .auth-modal-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 1rem auto !important;
+  }
+
+  .auth-modal-dialog .modal-content {
+    border-radius: 20px !important;
+  }
+
+  .auth-modal-dialog .modal-header {
+    padding: 14px 18px !important;
+  }
+
+  .auth-modal-dialog .auth-modal-body {
+    padding: 18px !important;
+  }
+
+  .auth-modal-dialog .form-control {
+    font-size: 14px !important;
+  }
+}
+
+/* 29. Caregiver Mobile Polish & Layout Enhancements */
+@media (max-width: 767.98px) {
+  /* Caregiver Job Cards */
+  .dashboard-content .card,
+  .dashboard-content .rounded-4.shadow-sm.p-4 {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Job Board Card Footer Button */
+  .dashboard-content .border-top.d-flex.justify-content-between.align-items-center.flex-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .dashboard-content .border-top.d-flex.justify-content-between.align-items-center.flex-wrap > button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Table responsive wrap */
+  .dashboard-content .table-responsive {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  /* Prevent horizontal blowout in dashboard on mobile */
+  .dashboard-main,
+  .dashboard-content {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  .dashboard-content .container,
+  .dashboard-content .container-fluid,
+  .dashboard-content .container.mw-1685 {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Clean Date Inputs for Availability */
+  .availability-date-input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #1e293b !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+
+  .availability-date-input:focus,
+  .availability-date-input:active {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .availability-date-input::-webkit-datetime-edit {
+    padding: 0 !important;
+  }
+
+  .availability-date-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.5;
+    margin-left: 2px;
+  }
+
+  /* Modals on mobile */
+  .modal-dialog {
+    margin: 0.5rem auto !important;
+    max-width: calc(100% - 1rem) !important;
+  }
+
+  .modal-content {
+    border-radius: 18px !important;
+  }
+
+  .modal-header {
+    padding: 14px 16px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    position: relative !important;
+  }
+
+  .modal-header .btn-close {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  .modal-header .modal-title {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+    word-break: break-word !important;
+  }
+
+  .modal-body {
+    padding: 14px 16px !important;
+  }
+}
+
+
+
+

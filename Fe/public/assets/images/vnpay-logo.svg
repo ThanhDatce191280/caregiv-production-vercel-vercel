@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 30" width="120" height="30" fill="none">
+  <rect width="120" height="30" rx="4" fill="#f8fafc"/>
+  <text x="10" y="21" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="16" letter-spacing="0.5px">
+    <tspan fill="#005BAA">VN</tspan><tspan fill="#ED1C24">PAY</tspan>
+  </text>
+  <circle cx="85" cy="15" r="8" fill="#ED1C24" opacity="0.15"/>
+  <path d="M82 15L85 18L91 12" stroke="#ED1C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
